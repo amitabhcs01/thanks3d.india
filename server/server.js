@@ -15,9 +15,17 @@ const customRequestRoutes = require('./routes/customRequestRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const siteSettingsRoutes = require('./routes/siteSettingsRoutes');
 
-connectDB();
-
 const app = express();
+
+// Ensure MongoDB is connected on every serverless request
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Security Headers
 app.use(helmet());
