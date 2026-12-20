@@ -23,7 +23,7 @@ const app = express();
 app.use(helmet());
 
 // Strict CORS
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const allowedOrigins = (process.env.CLIENT_URL || 'https://thanks3d-india-47ir.vercel.app/')
   .split(',')
   .map((o) => o.trim());
 
